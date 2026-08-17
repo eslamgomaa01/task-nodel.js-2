@@ -1,64 +1,111 @@
-# Node.js Weather & Geocoding Utility
+# Node.js Weather & Geocoding Service
 
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D14.0.0-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![REST API](https://img.shields.io/badge/API-REST%20Integration-orange.svg)](#technologies-used)
-
-## Overview
-A Node.js utility demonstrating asynchronous API chaining. The application accepts a location name from terminal arguments, resolves the geographic coordinates (latitude and longitude) via a geocoding API, and then fetches real-time weather conditions for that exact location.
+> **Classification**: Node.js API Integration Project  
+> **Core Concepts**: Asynchronous Control Flow, Multi-Stage API Chaining, HTTP Networking, Error Handling
 
 ---
 
-## Features
-* **Asynchronous API Chaining**: Coordinates fetched from the geocoding service are passed directly to the weather forecast endpoint.
-* **Terminal Input Parsing**: Reads target country or city directly from `process.argv`.
-* **Error Handling**: Gracefully handles network failures, invalid location queries, and missing parameters.
+## 1. Project Overview
+
+This project is a command-line weather forecasting utility built with **Node.js**. It demonstrates **asynchronous API chaining**: resolving human-readable location queries (country or city names) into geographic coordinates through a geocoding service, and subsequently querying a weather forecasting service to return current atmospheric conditions.
 
 ---
 
-## Technologies Used
-* **JavaScript (Node.js)**
-* **Request Module** (HTTP request handler)
-* **Geocoding & Weather REST APIs**
+## 2. Architecture & Request Lifecycle
+
+```
+[Terminal Input: Country/City]
+               │
+               ▼
+      app.js (Entry Point)
+               │
+               ▼ (Step 1: Geocoding Request)
+    geocode.js (Location Resolution)
+               │
+               ├─► [Error] ➔ Terminate with diagnostic message
+               └─► [Success] ➔ { latitude, longitude, locationName }
+                                      │
+                                      ▼ (Step 2: Weather Forecast Request)
+                            forecast.js (Meteorological Data)
+                                      │
+                                      ├─► [Error] ➔ Terminate with API error
+                                      └─► [Success] ➔ Formatted Temperature & Conditions
+```
 
 ---
 
-## Installation & Setup
+## 3. Key Features
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/eslamgomaa01/task-nodel.js-2.git
-   cd task-nodel.js-2
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+* **Multi-Stage API Orchestration**: Seamlessly feeds coordinates from Step 1 into Step 2 using callback functions.
+* **Terminal Parameter Extraction**: Extracts target location directly from `process.argv[2]` with input presence checks.
+* **Comprehensive Error Handling**: Isolates low-level network connectivity failures from application-level API error responses.
 
 ---
 
-## Usage Example
+## 4. Technology Stack
 
-Run the application and specify the desired country or city:
+* **Runtime**: Node.js (JavaScript ES6+)
+* **HTTP Client**: [Request](https://www.npmjs.com/package/request) (`v2.88.2`) — Handles outbound HTTP/HTTPS requests with automatic JSON parsing.
+* **APIs Integrated**:
+  * Geocoding API (Latitude / Longitude coordinate translation).
+  * Weather Forecast API (Real-time temperature and climate conditions).
 
+---
+
+## 5. Project Structure
+
+```
+task-nodel.js-2/
+├── app.js              # Application entry point & orchestration logic
+├── data1/
+│   ├── geocode.js      # Geocoding service module
+│   └── forecast.js     # Weather forecast service module
+├── package.json        # Dependencies and project metadata
+└── README.md           # Documentation
+```
+
+---
+
+## 6. Installation & Execution
+
+### Prerequisites
+* Node.js >= 14.0.0
+
+### Setup
 ```bash
+# 1. Clone repository
+git clone https://github.com/eslamgomaa01/task-nodel.js-2.git
+cd task-nodel.js-2
+
+# 2. Install dependencies
+npm install
+```
+
+### Running the Utility
+```bash
+# Query weather for Egypt
 node app.js "Egypt"
-```
 
-```bash
+# Query weather for London
 node app.js "London"
+
+# Missing parameter check
+node app.js
+# Output: Please provide a country name in the terminal.
 ```
 
 ---
 
-## What I Learned
-* Asynchronous control flow and callback handling in Node.js.
-* Multi-stage API consumption and data transformation.
-* Command-line argument parsing and environmental handling.
+## 7. Key Takeaways & Demonstrated Skills
+
+* Orchestrating dependent asynchronous HTTP requests using Node.js callbacks.
+* Handling external API data transformations and extracting nested response objects.
+* Designing modular service components (`geocode.js`, `forecast.js`) with clear responsibility boundaries.
 
 ---
 
 ## Author
+
 **Eslam Gomaa**
 * **GitHub**: [@eslamgomaa01](https://github.com/eslamgomaa01)
 * **LinkedIn**: [eslam-gomaa](https://www.linkedin.com/in/eslam-gomaa-b886b3213/)
